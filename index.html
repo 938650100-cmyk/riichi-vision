@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' blob:; connect-src 'none'"
+  />
+  <title>Riichi Vision · 四人麻将复盘</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <strong><span>///</span> Riichi Vision</strong><small>●　离线运行</small>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <small>01　/　HAND REVIEW</small>
+        <h1>手牌复盘</h1>
+      </div>
+      <select id="demo" aria-label="切换示例">
+        <option>示例一 · 两面听牌</option>
+        <option>示例二 · 面对立直</option>
+        <option>示例三 · 七对子</option>
+      </select>
+    </div>
+    <section>
+      <div id="tiles"></div>
+      <form id="form">
+        <label
+          >手牌 · 最后一张为摸牌<input id="hand" required autocomplete="off"
+        /></label>
+        <label>宝牌指示牌<input id="indicator" placeholder="可选" /></label>
+        <label>对家牌河<input id="river" placeholder="可选" /></label>
+        <button>分析手牌 ↗</button>
+      </form>
+      <div class="note">
+        <span>m 万　p 筒　s 索　1–7z 东南西北白发中</span
+        ><label><input type="checkbox" id="reach" /> 对家已立直</label>
+      </div>
+    </section>
+    <div id="result" aria-live="polite"></div>
+    <p>
+      按东场、南家、门清自摸估算。有效张数包含其他玩家手牌与王牌。风险为相对等级，未计赤牌。
+    </p>
+    <section class="vision">
+      <div>
+        <small>02　/　TILE CLASSIFIER</small>
+        <h2>单张牌识别</h2>
+        <p>选择裁好的正向牌面。图片只在本机处理，识别结果独立于上方复盘。</p>
+      </div>
+      <div>
+        <label class="pick"
+          >选择图片<input
+            id="file"
+            type="file"
+            accept="image/png,image/jpeg,image/webp" /></label
+        ><output id="prediction"></output>
+      </div>
+    </section>
+  </main>
+  <script src="src/score.js"></script>
+  <script src="src/hand.js"></script>
+  <script src="src/policy.js"></script>
+  <script src="src/face-net.js"></script>
+  <script src="src/vision.js"></script>
+  <script src="src/demo.js"></script>
+</html>
