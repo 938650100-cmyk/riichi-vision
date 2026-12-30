@@ -1,6 +1,6 @@
 # Riichi Vision
 
-[中文](../README.md) · [Evaluation notes in Chinese](evaluation.md)
+[Live demo](https://938650100-cmyk.github.io/riichi-vision/) · [中文](../README.md) · [Evaluation notes in Chinese](evaluation.md)
 
 An offline browser demo for Japanese mahjong hand review and single-tile classification. Open **index.html** after extracting the repository. No server or API key is needed. The interface is in Chinese.
 
